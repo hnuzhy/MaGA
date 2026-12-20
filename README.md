@@ -80,7 +80,7 @@ Data are **not** included.  Obtain them from their official sources and arrange 
 
 | Dataset | Expected layout | Preparation |
 |---|---|---|
-| [BIWI](https://github.com/shamangary/FSA-Net#download-the-datasets) | `datasets/BIWI/BIWI_70_30_train.npz`, `BIWI_70_30_test.npz` (`image`, `pose` arrays) | 6DRepNet release / your own preprocessing |
+| [BIWI](https://github.com/shamangary/FSA-Net#download-the-datasets) | `datasets/BIWI/BIWI_70_30_train.npz`, `BIWI_70_30_test.npz` (`image`, `pose` arrays) | FSA-Net release / your own preprocessing |
 | [300W-LP](https://github.com/shamangary/FSA-Net#download-the-datasets) | `datasets/300W_LP/` + `files.txt` (122,380 lines) | `python tools/create_filename_list.py --root_dir datasets/300W_LP --thre 90 --filename files.txt` |
 | [AFLW2000](https://github.com/shamangary/FSA-Net#download-the-datasets) | `datasets/AFLW2000/` (`.jpg` + `.mat`) + `files.txt` (1,964 lines) | same tool with `--root_dir datasets/AFLW2000 --thre 90 --filename files.txt` |
 | [DAD-3DHeads](https://github.com/PinataFarms/DAD-3DHeads) | `datasets/DAD3DHeads/DAD3D_{train,val,test}.npz` (`image` paths, `pose` = `[yaw,pitch,roll]` degrees, `bbox` = `[x,y,w,h]`) | `python tools/zip_dad3dheads.py --root_dir datasets/DAD3DHeads/ --mode train` (and `val`, `test`) |
@@ -122,8 +122,6 @@ python train.py --dataset Pascal3D --data_dir datasets/PASCAL3D \
   --network resnet50 --K 4 --lam 0.5 --beta 1.0 --flip_equivariant --out_dir output/pascal
 ```
 
-Useful options: `--loss_type Fisher|Geodesic|MSE`, `--lr` (with `--scheduler`), `--tta` at test time, `--emb_dim/--n_classes` (PASCAL class embedding), `--mocov2` (PASCAL MoCo-v2 initialisation), `--seed`, `--snapshot` (fine-tuning).
-
 ## 6. Evaluation
 
 ```bash
@@ -142,8 +140,7 @@ python test.py --dataset Pascal3D --data_dir datasets/PASCAL3D --voc_train \
   --batch_size 32 --snapshot output/pascal/.../best.pth --network resnet50
 ```
 
-Add `--ipdf_adj` / `--voc_train` (and `--emb_dim 32 --n_classes 13` for class-embedding models) exactly as used at training time.  `--tta` averages the prediction with its horizontally mirrored view on SO(3).  PASCAL3D+ metrics follow
-the object-orientation literature: per-class **median** angular error, averaged over the 12 classes, plus Acc@30 / Acc@15 / Acc@7.5; the "easy" subset is `is_hard < 0.5` (not occluded, not truncated, not difficult).
+Add `--voc_train` (and `--emb_dim 32 --n_classes 13` for class-embedding models) exactly as used at training time.  `--tta` averages the prediction with its horizontally mirrored view on SO(3). PASCAL3D+ metrics follow the object-orientation literature: per-class **median** angular error, averaged over the 12 classes, plus Acc@30 / Acc@15 / Acc@7.5; the "easy" subset is `is_hard < 0.5` (not occluded, not truncated, not difficult).
 
 ## 7. Visualisation and Demos
 
