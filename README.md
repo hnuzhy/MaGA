@@ -1,8 +1,7 @@
-# MaGA: Manifold Geometry Averaging for 6D Head Pose and Object Orientation
+# MaGA: Manifold Geometry Averaging for Robust SO(3) Rotation Estimation
 
 PyTorch implementation of **MaGA** (**M**anifold **G**eometry **A**veraging), a
-consistency-training method for 6D rotation estimation built on top of
-[6DRepNet](https://github.com/thohemp/6DRepNet).  The repository covers
+consistency-training method for 3D rotation estimation of human face/head and trivial objects.  The repository covers
 
 * **head pose estimation (HPE)** on BIWI, AFLW2000 (trained on 300W-LP) and
   DAD-3DHeads (full-range head pose), and
