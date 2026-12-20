@@ -1,0 +1,7 @@
+[
+ {"name": "ResNet50+Geo", "network": "resnet50", "loss_type": "Geodesic",
+  "snapshot": "output/pascal/ResNet50_Pascal3D_bs32_e300_Geo_vf500_voc/best.pth"},
+
+ {"name": "ResNet50+MaGA(K4+feq+beta)", "network": "resnet50", "loss_type": "Geodesic",
+  "snapshot": "output/pascal/ResNet50_Pascal3D_bs32_e300_Geo_K4_lam0.5_beta1.0_feq_vf500_voc/best.pth"}
+]

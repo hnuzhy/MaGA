@@ -1,0 +1,38 @@
+﻿[
+ {
+  "name": "RepVGG+Geo",
+  "network": "repvgg",
+  "loss_type": "Geodesic",
+  "snapshot": "output/repnet/RepVGG_300W_LP_bs32_e30_Geo_vf500/best.pth"
+ },
+ {
+  "name": "EffNetV2S+Geo",
+  "network": "effnetv2s",
+  "loss_type": "Geodesic",
+  "snapshot": "output/repnet/EffNetV2S_300W_LP_bs32_e30_Geo_vf500/best.pth"
+ },
+ {
+  "name": "DINOv3S+Geo",
+  "network": "dinov3s",
+  "loss_type": "Geodesic",
+  "snapshot": "output/repnet/DINOv3S_300W_LP_bs32_e30_Geo_vf500/best.pth"
+ },
+ {
+  "name": "DINOv3B+Geo",
+  "network": "dinov3b",
+  "loss_type": "Geodesic",
+  "snapshot": "output/repnet/DINOv3B_300W_LP_bs32_e30_Geo_vf500/best.pth"
+ },
+ {
+  "name": "S+MaGA(K4+feq+beta)",
+  "network": "dinov3s",
+  "loss_type": "Geodesic",
+  "snapshot": "output/routeK/DINOv3S_300W_LP_bs32_e30_Geo_K4_lam0.5_beta1.0_feq_vf500/best.pth"
+ },
+ {
+  "name": "B+MaGA(K4+feq+beta)",
+  "network": "dinov3b",
+  "loss_type": "Geodesic",
+  "snapshot": "output/routeK/DINOv3B_300W_LP_bs32_e30_Geo_K4_lam0.5_beta1.0_feq_vf500/best.pth"
+ }
+]
