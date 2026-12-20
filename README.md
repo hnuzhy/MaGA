@@ -3,8 +3,7 @@
 PyTorch implementation of **MaGA** (**M**anifold **G**eometry **A**veraging), a
 consistency-training method for 3D rotation estimation of human face/head and trivial objects.  The repository covers
 
-* **head pose estimation (HPE)** on BIWI, AFLW2000 (trained on 300W-LP) and
-  DAD-3DHeads (full-range head pose), and
+* **head pose estimation (HPE)** on BIWI, 300W-LP&AFLW2000 and DAD-3DHeads (full-range head pose), and
 * **object orientation estimation** on PASCAL3D+ (12 categories).
 
 ## Method at a glance
