@@ -1,14 +1,13 @@
 # MaGA: Manifold Geometry Averaging for Robust SO(3) Rotation Estimation
 
-PyTorch implementation of **MaGA** (**M**anifold **G**eometry **A**veraging), a
-consistency-training method for 3D rotation estimation of human face/head and trivial objects.  The repository covers: **(1) Head Pose Estimation (HPE)** on BIWI, 300W-LP&AFLW2000 and DAD-3DHeads (full-range head pose), and **(2) Object Orientation Estimation** on Pascal3D+ (12 categories).
+PyTorch implementation of **MaGA** (**M**anifold **G**eometry **A**veraging), a consistency-training method for 3D rotation estimation. The repository covers: **(1) Head Pose Estimation (HPE)** on BIWI, 300W-LP&AFLW2000 and DAD-3DHeads (full-range head pose), and **(2) Object Orientation Estimation** on Pascal3D+ (12 categories).
 
 ## 1. Method at a Glance
 
-For one image, K label-preserving augmented views are drawn (mild brightness / contrast / grayscale / cut-out).  Every view k gives a rotation $R_k$ and the views are fused on SO(3) by projecting the Euclidean mean:
+For one image, K label-preserving augmented views are drawn (mild brightness / contrast / grayscale / cut-out).  Every view k gives a rotation $R_k$ and the views are fused on $\mathcal{SO}(3)$ by projecting the Euclidean mean:
 
 ```
-R̄  = Proj_SO3( (1/K) Σ_k R_k )        # SVD / orthogonal Procrustes
+$\bar{R}  = Proj_SO3( (1/K) Σ_k R_k )$        # SVD / orthogonal Procrustes
 L  = d(R̄, R_gt) + λ · (1/K) Σ_k d(R_k, R̄) + β · (1/K) Σ_k d(R_k, R_gt)
 ```
 
