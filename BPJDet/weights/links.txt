@@ -1,0 +1,4 @@
+
+https://huggingface.co/HoyerChou/BPJDet/blob/main/ch_head_m_1536_e150_best_mMR.pt
+
+https://huggingface.co/HoyerChou/BPJDet/blob/main/ch_head_l_1536_e150_best_mMR.pt
