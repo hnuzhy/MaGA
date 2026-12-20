@@ -1,0 +1,53 @@
+# MaGA -- Python dependencies
+#
+# Tested with Python 3.13, CUDA 13.2, torch 2.14.0+cu132
+# (see the commented "tested versions" below for the exact environment).
+#
+# Install:  pip install -r requirements.txt
+#
+# torch / torchvision: install the CUDA build matching your driver first, e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
+# pytorch3d: it is only on PyPI as source, so install the prebuilt wheel matching
+#   your torch/CUDA, e.g.
+#   pip install pytorch3d --extra-index-url https://dl.fbaipublicfiles.com/pytorch3d/packaging/wheels/py313_cu132_pyt214/download.html
+
+# --- core: training / testing / inference -----------------------------------
+torch>=2.0
+torchvision>=0.15
+numpy>=1.24
+opencv-python>=4.8
+Pillow>=9.0
+scipy>=1.10
+pandas>=1.5
+timm>=0.9
+packaging>=21.0
+pytorch3d>=0.7.5
+
+# --- demos: RetinaFace detection, BPJDet head detector, video recording -----
+face-detection>=1.0.5
+imageio>=2.30
+imageio-ffmpeg>=0.4.9
+ultralytics-thop>=2.0
+PyYAML>=6.0
+requests>=2.28
+tqdm>=4.60
+matplotlib>=3.7
+seaborn>=0.12
+
+# --- optional -----------------------------------------------------------------
+# Cython>=3.0            # only to rebuild src/Sim3DR (see src/Sim3DR/build_sim3dr.bat)
+# setuptools<81          # BPJDet/utils/general.py imports pkg_resources; demo_full.py shims it
+# pycocotools>=2.0       # BPJDet/utils/labels.py (not used by the MaGA pipeline)
+# albumentations>=1.0    # BPJDet optional augmentation
+# wandb                  # BPJDet logging (optional)
+# fvcore                 # BPJDet eval scripts (optional)
+# pafy                   # BPJDet YouTube loader (optional)
+
+# --- exact versions of the tested environment --------------------------------
+# torch==2.14.0+cu132      torchvision==0.29.0+cu132     numpy==2.3.5
+# opencv-python==5.0.0.93  Pillow==11.3.0                 scipy==1.16.3
+# pandas==2.3.3            timm==1.0.29                   packaging==25.0
+# pytorch3d==0.7.9         face-detection==1.0.5          imageio==2.37.2
+# imageio-ffmpeg==0.6.0    ultralytics-thop==2.1.6        PyYAML==6.0.3
+# requests==2.32.5         tqdm==4.67.1                   matplotlib==3.10.6
+# seaborn==0.13.2
