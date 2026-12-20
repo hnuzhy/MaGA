@@ -11,8 +11,7 @@ R̄  = Proj_SO3( (1/K) Σ_k R_k )        # SVD / orthogonal Procrustes
 L  = d(R̄, R_gt) + λ · (1/K) Σ_k d(R_k, R̄) + β · (1/K) Σ_k d(R_k, R_gt)
 ```
 
-where `d` is the rotation distance of the chosen loss type (geodesic distance, or a Fisher / Bingham matrix loss).  Defaults: `K=1` (single-view = 6DRepNet), `λ=0.5` (compactness / view-agreement weight), `β=1.0` (per-view supervision
-weight; `β=0` recovers the original two-term objective).  With `--flip_equivariant` the second half of the views is horizontally mirrored by the dataset and un-mirrored in the loss (`R → S R S`, `S = diag(-1,1,1)`), turning the compactness term into an explicit flip-equivariance constraint.
+where `d` is the rotation distance of the chosen loss type (geodesic distance, or a Fisher / Bingham matrix loss).  Defaults: `K=1` (single-view baseline), `λ=0.5` (compactness / view-agreement weight), `β=1.0` (per-view supervision weight; `β=0` recovers the original two-term objective).  With `--flip_equivariant` the second half of the views is horizontally mirrored by the dataset and un-mirrored in the loss (`R → S R S`, `S = diag(-1,1,1)`), turning the compactness term into an explicit flip-equivariance constraint.
 
 ## 2. Repository Layout
 
@@ -31,7 +30,7 @@ MaGA_slim/
 │   ├── face_assets/         # 3D face mesh (vertices / triangles) + reference landmarks
 │   └── Sim3DR/              # SemiUHPE's Sim3DR face renderer (Windows build + sources)
 ├── backbone/                # RepVGG-B1g2, TinyViT
-├── BPJDet/                  # vendored BPJDet (YOLOv5 body-head detector) for demo_full.py
+├── BPJDet/                  # vendored BPJDet (body-head joint detector) for demo_full.py
 ├── tools/
 │   ├── predict.py           # qualitative visualisation (3D face mesh / RGB axis arrows)
 │   ├── demo.py              # real-time demo (RetinaFace), camera or --video, --save_vid
@@ -91,7 +90,7 @@ python train.py --dataset BIWI --data_dir datasets/BIWI \
 python train.py --dataset 300W_LP --data_dir datasets/300W_LP \
   --filename_list datasets/300W_LP/files.txt \
   --val_dataset AFLW2000 --val_data_dir datasets/AFLW2000 \
-  --val_filename_list datasets/AFLW2000/files.txt \
+  -val_filename_list datasets/AFLW2000/files.txt \
   --val_batch_size 32 --val_frequency 500 --batch_size 32 --num_epochs 30 \
   --network dinov3b --K 4 --lam 0.5 --beta 1.0 --flip_equivariant --out_dir output/routeK
 
