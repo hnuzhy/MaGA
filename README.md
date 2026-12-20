@@ -6,8 +6,8 @@ PyTorch implementation of **MaGA** (**M**anifold **G**eometry **A**veraging), a 
 
 <table>
   <tr>
-    <td align="center" width=50%> Full-range Head Pose Estimation </td>
-    <td align="center" width=50%> Robust Front Head Pose Estimation </td>
+    <td align="center" width=50%> Full-range HPE (DAD-3DHeads) </td>
+    <td align="center" width=50%> Robust Front HPE (DAD-3DHeads) </td>
   </tr>
   <tr>
     <td align="center" width=50%><img src="./assets/demo_full_20261217_133529-slim.gif" width=96%></td>
