@@ -13,6 +13,19 @@ L  = d(R̄, R_gt) + λ · (1/K) Σ_k d(R_k, R̄) + β · (1/K) Σ_k d(R_k, R_gt)
 
 where `d` is the rotation distance of the chosen loss type (geodesic distance, or a Fisher / Bingham matrix loss).  Defaults: `K=1` (single-view baseline), `λ=0.5` (compactness / view-agreement weight), `β=1.0` (per-view supervision weight; `β=0` recovers the original two-term objective).  With `--flip_equivariant` the second half of the views is horizontally mirrored by the dataset and un-mirrored in the loss (`R → S R S`, `S = diag(-1,1,1)`), turning the compactness term into an explicit flip-equivariance constraint.
 
+<p align="center"><img src="./assets/framework-overview.png" width=100% ></p>
+
+<table>
+  <tr>
+    <td align="center" width=50%> Full-range Head Pose Estimation </td>
+    <td align="center" width=50%> Robust Front Head Pose Estimation </td>
+  </tr>
+  <tr>
+    <td align="center" width=50%><img src="./assets/demo_full_20261217_133529-slim.gif" width=90%></td>
+    <td align="center" width=50%><img src="./assets/demo_full_20261217_133622-slim.gif" width=90%></td>
+  </tr>
+</table>
+
 ## 2. Repository Layout
 
 ```
