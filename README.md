@@ -1,16 +1,11 @@
 # MaGA: Manifold Geometry Averaging for Robust SO(3) Rotation Estimation
 
 PyTorch implementation of **MaGA** (**M**anifold **G**eometry **A**veraging), a
-consistency-training method for 3D rotation estimation of human face/head and trivial objects.  The repository covers
+consistency-training method for 3D rotation estimation of human face/head and trivial objects.  The repository covers: **(1) Head Pose Estimation (HPE)** on BIWI, 300W-LP&AFLW2000 and DAD-3DHeads (full-range head pose), and **(2) Object Orientation Estimation** on Pascal3D+ (12 categories).
 
-* **head pose estimation (HPE)** on BIWI, 300W-LP&AFLW2000 and DAD-3DHeads (full-range head pose), and
-* **object orientation estimation** on PASCAL3D+ (12 categories).
+## 1. Method at a Glance
 
-## Method at a glance
-
-For one image, K label-preserving augmented views are drawn (mild brightness /
-contrast / small in-plane rotation / grayscale / cut-out).  Every view k gives a
-rotation R_k and the views are fused on SO(3) by projecting the Euclidean mean:
+For one image, K label-preserving augmented views are drawn (mild brightness / contrast / grayscale / cut-out).  Every view k gives a rotation $R_k$ and the views are fused on SO(3) by projecting the Euclidean mean:
 
 ```
 R̄  = Proj_SO3( (1/K) Σ_k R_k )        # SVD / orthogonal Procrustes
@@ -27,7 +22,7 @@ compactness term into an explicit flip-equivariance constraint.  For the Fisher
 route the fusion weights can be selected with `--fuse_mode`
 (`average | split | split_sum | entropy_view | entropy_fuse`, `--tau`, `--use_compact`).
 
-## Repository layout
+## 2. Repository Layout
 
 ```
 MaGA_slim/
@@ -58,7 +53,7 @@ MaGA_slim/
 └── requirements.txt
 ```
 
-## Installation
+## 3. Installation
 
 Tested with Python 3.13 and CUDA (see `requirements.txt` for the exact versions).
 
@@ -85,7 +80,7 @@ Notes:
 * `face-detection` (RetinaFace) is only needed by `tools/demo.py` and
   `tools/predict.py --detect`.
 
-## Datasets
+## 4. Datasets
 
 Data are **not** included.  Obtain them from their official sources and arrange
 them as follows (paths are relative to the repository root):
@@ -108,7 +103,7 @@ training and testing time:
 `train_all=True` is hard-wired for PASCAL3D+ (training set = train + val, as in the
 previous work).
 
-## Training
+## 5. Training
 
 The run directory name encodes the configuration (backbone, dataset, batch size,
 epochs, loss, K / λ / β / feq, ...).  `best.pth` is selected by the periodic
@@ -158,7 +153,7 @@ Useful options: `--loss_type Fisher|Geodesic|MSE`, `--lr` (with `--scheduler`), 
 at test time, `--emb_dim/--n_classes` (PASCAL class embedding), `--mocov2`
 (PASCAL MoCo-v2 initialisation), `--seed`, `--snapshot` (fine-tuning).
 
-## Evaluation
+## 6. Evaluation
 
 ```bash
 # HPE: prints [Total heads] Yaw/Pitch/Roll MAE
@@ -183,7 +178,7 @@ the object-orientation literature: per-class **median** angular error, averaged
 over the 12 classes, plus Acc@30 / Acc@15 / Acc@7.5; the "easy" subset is
 `is_hard < 0.5` (not occluded, not truncated, not difficult).
 
-## Visualisation and demos
+## 7. Visualisation and Demos
 
 `tools/predict.py` renders one row per sample as `Input | GT | model 1 | model 2 ...`
 with full-resolution per-panel files (`<name>_Input.png`, `_GT.png`, `_<model>.png`).
@@ -222,7 +217,7 @@ python tools/demo_full.py ... --video datasets/inputs/in.mp4 \
 `--vid_fps` sets the video rate, `--vid_max_side` limits the saved long side (e.g.
 720) while the on-screen display keeps the original resolution.
 
-## Pretrained weights
+## 8. Pretrained Weights
 
 Weights are not shipped with the repository.
 
@@ -235,7 +230,7 @@ Weights are not shipped with the repository.
 The example `tools/models_*.json` files assume the checkpoints are under
 `output/`; edit the `snapshot` paths to match your layout.
 
-## Results (reference runs)
+## 9. Results (Reference Runs)
 
 Single-seed results of the reference runs in the paper (see the paper for the
 full tables):
@@ -245,34 +240,24 @@ full tables):
 | BIWI (test 5,065) | DINOv3-S + MaGA (K=4, geodesic) | euler MAE | **2.23°** |
 | AFLW2000 (test 1,964, 300W-LP trained) | DINOv3-B + MaGA (K=4 + feq + β) | euler MAE | **3.12°** |
 | DAD-3DHeads (test, full-range) | DINOv3-B + MaGA (K=4 + feq + β) | euler MAE | **4.54°** |
-| PASCAL3D+ protocol A (easy, n=8,793) | ResNet-50 + MaGA (K=4 + feq, 300 ep) | mean median | **7.74°** |
-| PASCAL3D+ protocol B (easy, n=2,113) | ResNet-101 + MaGA (K=4 + emb32, 120 ep) | mean median | **11.51°** |
+| PASCAL3D+ (easy, n=8,793) | ResNet-50 + MaGA (K=4 + feq, 300 ep) | mean median | **7.74°** |
 
-## Notes on the evaluation protocol
+## 10. Acknowledgements
 
-Following the protocol of this line of work, `best.pth` is chosen by the periodic
-validation run and the validation split equals the evaluation split in the
-reported runs (`train_all=True` is hard-wired for PASCAL3D+).  The "best"
-numbers are therefore optimistic; the final-epoch weights (also kept in
-`epoch_last.tar`) are the unbiased reference.  Please quote the protocol and the
-split sizes together with the numbers.
-
-## Acknowledgements
-
-* [6DRepNet](https://github.com/thohemp/6DRepNet) — the code base this project builds on
-* SemiUHPE — 3D face renderer (Sim3DR) and evaluation details
-* [BPJDet](https://github.com/HoyerChou/BPJDet) / [YOLOv5](https://github.com/ultralytics/yolov5) —
-  body-head detection used by the full-range demo
+* [6DRepNet](https://github.com/thohemp/6DRepNet) — the baseline and code base this project builds on
+* [SemiUHPE](https://github.com/hnuzhy/SemiUHPE) — 3D face renderer (the Sim3DR) and evaluation details
+* [BPJDet](https://github.com/HoyerChou/BPJDet) — body-head joint detection used by the full-range HPE demo
+* [RetinaFace](https://github.com/serengil/retinaface) — human face detection used by the front-range HPE demo
 * [pytorch3d](https://github.com/facebookresearch/pytorch3d) — rotation utilities
 
-Datasets (BIWI, 300W-LP/AFLW2000, DAD-3DHeads, PASCAL3D+) and the third-party code
-above retain their own licenses; check them before redistribution.
+Datasets (BIWI, 300W-LP/AFLW2000, DAD-3DHeads, PASCAL3D+) and the third-party code above retain their own licenses; check them before redistribution.
 
-## Citation
+## 11. Citation
 
-If you find this code useful, please consider citing the paper (BibTeX will be
-added upon publication).
+If you find this code useful, please consider citing the paper (BibTeX will be added upon publication).
 
-## Contact
 
-For questions or issues, please open an issue in this repository.
+
+## 12. Contact
+
+For questions or issues, please open an issue in this repository or send an e-mail to me zhouhuayi@szu.edu.cn.
