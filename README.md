@@ -6,12 +6,14 @@ PyTorch implementation of **MaGA** (**M**anifold **G**eometry **A**veraging), a 
 
 <table>
   <tr>
-    <td align="center" width=50%> Full-range HPE (DAD-3DHeads) </td>
-    <td align="center" width=50%> Robust Front HPE (DAD-3DHeads) </td>
+    <td align="center" width=33%> Full-range HPE (DAD-3DHeads) </td>
+    <td align="center" width=33%> Robust Front HPE (DAD-3DHeads) </td>
+    <td align="center" width=33%> Occlusion-Aware HPE (DAD-3DHeads) </td>
   </tr>
   <tr>
-    <td align="center" width=50%><img src="./assets/demo_full_20261217_133529-slim.gif" width=96%></td>
-    <td align="center" width=50%><img src="./assets/demo_full_20261217_133622-slim.gif" width=96%></td>
+    <td align="center" width=33%><img src="./assets/demo_full_20261217_133529.gif" width=96%></td>
+    <td align="center" width=33%><img src="./assets/demo_full_20261217_133622.gif" width=96%></td>
+    <td align="center" width=33%><img src="./assets/demo_full_20261222_141310.gif" width=96%></td>
   </tr>
 </table>
 
