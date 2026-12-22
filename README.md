@@ -213,7 +213,7 @@ If you find this code useful, please consider citing the paper.
 @article{zhou2026manifold,
   title={Manifold Geometry Averaging for Robust SO(3) Rotation Estimation},
   author={Zhou, Huayi and Han, Yiyang and Gao, Wei and Huang, Hui},
-  journal={arXiv preprint arXiv:2609.34033},
+  journal={arXiv preprint arXiv:2612.34033},
   year={2026}
 }
 ```
