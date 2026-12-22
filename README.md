@@ -206,7 +206,7 @@ Datasets (BIWI, 300W-LP/AFLW2000, DAD-3DHeads, PASCAL3D+) and the third-party co
 
 ## 11. Citation
 
-If you find this code useful, please consider citing the paper (BibTeX will be added upon publication).
+If you find this code useful, please consider citing the paper.
 
 ```
 % MaGA (arxiv2026.12)
