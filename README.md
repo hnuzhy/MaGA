@@ -206,7 +206,15 @@ Datasets (BIWI, 300W-LP/AFLW2000, DAD-3DHeads, PASCAL3D+) and the third-party co
 
 If you find this code useful, please consider citing the paper (BibTeX will be added upon publication).
 
-
+```
+% MaGA (arxiv2026.12)
+@article{zhou2026manifold,
+  title={Manifold Geometry Averaging for Robust SO(3) Rotation Estimation},
+  author={Zhou, Huayi and Han, Yiyang and Gao, Wei and Huang, Hui},
+  journal={arXiv preprint arXiv:2609.34033},
+  year={2026}
+}
+```
 
 ## 12. Contact
 
